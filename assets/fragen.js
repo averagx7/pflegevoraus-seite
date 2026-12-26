@@ -1,6 +1,6 @@
 // Die sechs Folgen. Jede geht an ihrem Tag von selbst auf: Folge 1 und 2 sofort, dann alle zwei Tage eine.
 // Verschiebt sich der Postplan, nur START ändern (Tag, an dem Folge 1 gepostet wird).
-const START = "2027-01-03";
+const START = "2026-12-28";
 const FOLGEN = [
   ["Der Umschlag", "Nachts um drei klingelt Janas Handy. In Papas Schublade liegt ein Umschlag, den sie nie öffnen wollte."],
   ["Der Schlüssel", "Im Keller steht eine Truhe. Tom darf davon nichts wissen."],
@@ -42,7 +42,7 @@ FOLGEN.forEach(([titel], i) => {
 });
 $("kommode").hidden = false;
 $("takt").hidden = false;
-$("takt").textContent = offen(6) ? "Alle sechs Folgen sind da." : "Neue Folgen laufen hier zuerst, zwei Tage bevor sie auf TikTok und Instagram kommen.";
+$("takt").textContent = offen(6) ? "Alle sechs Folgen sind da." : "Neue Folgen laufen hier zuerst, drei Tage bevor sie auf TikTok und Instagram kommen.";
 film.addEventListener("ended", () => { if (folge < 6) { $("naechste").textContent = "Weiter mit Folge " + (folge + 1); $("naechste").hidden = false; } });
 $("naechste").addEventListener("click", () => { zeige(folge + 1, true); $("folgen").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); });
 // Wer aus Folge 3 kommt (?v=S3), sieht Folge 4. Sonst die neueste, und wenn die Serie durch ist, Folge 1.
