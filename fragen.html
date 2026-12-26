@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papas fünf Fragen – Pflegevoraus</title>
+<meta name="description" content="Fünf Fragen, die in fast jeder Familie offen sind. Beantworte sie in zwei Minuten für deine Familie. Ohne Anmeldung.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#14523F">
+<link rel="canonical" href="https://www.pflegevoraus.de/fragen.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Pflegevoraus">
+<meta property="og:title" content="Könntest du Papas fünf Fragen beantworten?">
+<meta property="og:description" content="Jana konnte es nicht. Die Fragen aus der Serie „Die Schublade“, für deine eigene Familie.">
+<meta property="og:url" content="https://www.pflegevoraus.de/fragen.html">
+<meta property="og:image" content="https://www.pflegevoraus.de/assets/pflegevoraus-vorschau.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/pflegevoraus-zeichen.png">
+<link rel="preload" href="assets/fonts/atkinson-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/fragen.css">
+<script src="assets/schutz.js"></script>
+</head>
+<body>
+<header class="kopf"><div class="wrap">
+<a class="schriftzug" href="./">Pflege<span>voraus</span></a>
+<nav class="oben" aria-label="Direkt zu"><a class="mini" href="#folgen">Folgen</a><a class="mini termin" href="./#termin">Termin</a></nav>
+</div></header>
+
+<main>
+<div class="buehne zettelbuehne"><div class="wrap">
+<h1>Könntest du Papas fünf Fragen beantworten?</h1>
+<p class="lead">Jana konnte es nicht. Probier es für deine eigene Familie, es dauert zwei Minuten.</p>
+
+<ol class="zettel" id="zettel">
+<li data-frage="1">
+<svg class="marke" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15l6 6L23 7"/></svg>
+<h2 class="zeile">Was kostet ein Monat im Pflegeheim aus eigener Tasche?</h2>
+<div class="innen">
+<div class="antworten drei">
+<button type="button" aria-pressed="false" data-text="Es ist deutlich mehr.">rund 1.000 €</button>
+<button type="button" aria-pressed="false" data-text="So viel ist es erst ab dem vierten Jahr.">rund 2.000 €</button>
+<button type="button" aria-pressed="false" data-text="Stimmt.">über 3.600 €</button>
+</div>
+<div class="aufloesung" hidden aria-live="polite">
+<p><strong class="kurz"></strong> In Baden-Württemberg zahlt man im ersten Jahr im Schnitt <strong>3.657 € im Monat</strong> selbst. Der Teil der Pflegekasse ist da schon abgezogen.</p>
+<p class="quelle">Quelle: vdek, Stand 1.7.2026</p>
+<button type="button" class="weiter">Zur zweiten Frage</button>
+</div></div></li>
+
+<li data-frage="2" class="wartet">
+<svg class="marke" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15l6 6L23 7"/></svg>
+<h2 class="zeile">Wie lange reicht das Ersparte?</h2>
+<div class="innen" hidden>
+<div class="regler"><label for="r-geld">Erspartes <output id="o-geld" for="r-geld"></output></label><input type="range" id="r-geld" min="0" max="200000" step="5000" value="50000"></div>
+<div class="regler"><label for="r-rente">Rente im Monat <output id="o-rente" for="r-rente"></output></label><input type="range" id="r-rente" min="500" max="4000" step="50" value="1500"></div>
+<div aria-live="polite"><p class="reicht" id="reicht"></p><p id="danach"></p></div>
+<p class="quelle">Beispielrechnung für eine Person mit den Durchschnittswerten aus Baden-Württemberg (vdek, Juli 2026). Gleichbleibende Preise, die ganze Rente fließt ins Heim.</p>
+<button type="button" class="weiter">Zur dritten Frage</button>
+</div></li>
+
+<li data-frage="3" class="wartet">
+<svg class="marke" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15l6 6L23 7"/></svg>
+<h2 class="zeile">Hat jemand in den letzten zehn Jahren etwas Größeres verschenkt?</h2>
+<div class="innen" hidden>
+<div class="antworten drei">
+<button type="button" aria-pressed="false" data-text="Dann schau genauer hin.">Ja</button>
+<button type="button" aria-pressed="false" data-text="Dann ist dieser Punkt geklärt.">Nein</button>
+<button type="button" aria-pressed="false" data-text="Dann frag nach.">Weiß ich nicht</button>
+</div>
+<div class="aufloesung" hidden aria-live="polite">
+<p><strong class="kurz"></strong> Wer später seine Pflege nicht mehr zahlen kann, kann Geschenke aus den letzten zehn Jahren unter Umständen zurückfordern. Übernimmt das Sozialamt Kosten, kann es das an seiner Stelle tun.</p>
+<p class="quelle">§§ 528, 529 BGB und § 93 SGB XII (keine Rechtsberatung). Es kommt auf den Einzelfall an.</p>
+<button type="button" class="weiter">Zur vierten Frage</button>
+</div></div></li>
+
+<li data-frage="4" class="wartet">
+<svg class="marke" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15l6 6L23 7"/></svg>
+<h2 class="zeile">Ist das Haus sicher?</h2>
+<div class="innen" hidden>
+<div class="antworten">
+<button type="button" aria-pressed="false" data-text="Leider nicht immer.">Ja, das kann einem keiner nehmen</button>
+<button type="button" aria-pressed="false" data-text="Genau.">Nur solange der Partner dort wohnt</button>
+<button type="button" aria-pressed="false" data-text="Dann betrifft es euch nicht. Für andere gilt:">Es gibt kein Haus</button>
+</div>
+<div class="aufloesung" hidden aria-live="polite">
+<p><strong class="kurz"></strong> Ein angemessenes Haus ist geschützt, solange der Partner darin wohnt. Danach zählt es zum Vermögen und kann für die Heimkosten eingesetzt werden müssen.</p>
+<p class="quelle">§ 90 SGB XII, bei Sozialhilfe (keine Rechtsberatung)</p>
+<button type="button" class="weiter">Und die durchgestrichene?</button>
+</div></div></li>
+
+<li data-frage="5" class="fuenf wartet" id="fuenf">
+<svg class="marke" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15l6 6L23 7"/></svg>
+<h2 class="zeile"><span class="wort" id="wort">Und du?</span><svg class="kritzel" viewBox="0 0 250 44" preserveAspectRatio="none" role="img" aria-label="Durchgestrichen"><path d="M6 24C30 6 36 40 58 20S86 6 98 30s26-26 40-12 20 26 36 6 28-16 38 4 18 6 30-10M10 32C60 14 120 36 176 18s50 10 66 2M8 14c56 20 104-6 150 12s60-8 82 4"/></svg></h2>
+<p class="noch">Wird lesbar, wenn die anderen vier beantwortet sind.</p>
+<div class="innen" hidden>
+<p>Vier Fragen drehen sich um deine Eltern. Diese dreht sich um dich.</p>
+<p>Privat vorsorgen geht nur, solange man gesund genug ist. Wir rufen dich an und gehen das in 20 Minuten mit dir durch: was auf dich zukommen kann und ob private Vorsorge für dich infrage kommt.</p>
+<a class="btn termin" href="./#termin">Termin aussuchen</a>
+<p class="quelle" style="margin-top:14px">Kostenlos und unverbindlich. Du unterschreibst nichts.</p>
+</div></li>
+</ol>
+<p class="stille">Deine Antworten bleiben auf deinem Gerät. Wir speichern und senden nichts davon.</p>
+</div></div>
+
+<section class="abschnitt mitte" id="folgen" aria-labelledby="t-folge"><div class="wrap">
+<h2 id="t-folge">Folge 1: Der Umschlag</h2>
+<p id="worum" aria-live="polite">Nachts um drei klingelt Janas Handy. In Papas Schublade liegt ein Umschlag, den sie nie öffnen wollte.</p>
+<div class="kommode" id="kommode" role="group" aria-label="Folge wählen" hidden></div>
+<div class="kino" id="kino"><video id="film" src="assets/video/folge-1.mp4" poster="assets/video/folge-1.jpg" controls playsinline preload="none" aria-label="Folge 1: Der Umschlag"></video><div class="bald" id="bald" hidden><svg viewBox="0 0 96 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#FFC233" stroke-width="9"/><path d="M36 20h54M72 20v13M85 20v16" fill="none" stroke="#FFC233" stroke-width="8"/></svg><b>Diese Schublade ist noch zu.</b><span id="ab-wann"></span></div></div>
+<button type="button" class="weiter naechste" id="naechste" hidden></button>
+<p class="quelle" id="takt" hidden></p>
+<div class="nachher" id="und-bei-dir">
+<h2>Und wie wäre es bei dir?</h2>
+<p>Nach 20 Minuten am Telefon weißt du:</p>
+<ul class="wissen">
+<li>was ein Heim dich kosten würde</li>
+<li>was die Pflegekasse zahlt</li>
+<li>was für dich möglich ist</li>
+</ul>
+<p>Mit der passenden Pflegezusatzversicherung sind <strong>1.500 € im Monat</strong> möglich, schon ab Pflegegrad 1. Vorsorgen kannst du aber nur, solange du gesund genug bist.</p>
+<a class="btn termin" href="./#termin">Termin aussuchen</a>
+<p class="quelle">Kostenlos und unverbindlich. Du unterschreibst nichts.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>„Die Schublade“ ist eine erfundene Geschichte. Die Zahlen und Regeln sind echt.</p>
+<p><strong>Pflegevoraus ist keine Versicherung und kein Pflegedienst.</strong> Der Betreiber dieser Seite ist kein Versicherungsvermittler. Für Berechnung und Antrag stellt er den Kontakt zu einem zugelassenen Vermittler her.</p>
+<p><a href="impressum.html">Impressum</a> &nbsp;|&nbsp; <a href="datenschutz.html">Datenschutz</a></p>
+</div></footer>
+
+<script src="assets/fragen.js"></script>
+</body>
+</html>

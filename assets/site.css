@@ -1,0 +1,179 @@
+/* Pflegevoraus – pflegevoraus.de
+   Farben: Tannengrün als Fläche, Sonnengelb nur für Aktionen und den Strich im Schriftzug, Weiß und Hellgrün als Grund.
+   Schrift: Atkinson Hyperlegible Next (gut lesbar, auch für schwächere Augen), lokal. */
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  color-scheme:only light; /* sonst färben manche Handys im Dunkelmodus Felder und Schrift um */
+  --tanne:#14523F;      /* Fläche, Links */
+  --tanne-tief:#0D3A2C; /* Fußzeile */
+  --hell:#EAF2EC;      /* abgesetzte Bereiche */
+  --gelb:#FFC233;      /* nur Knöpfe / Aktion */
+  --gelb-tief:#F2AE00;
+  --text:#17241E;
+  --grau:#4A5B52;
+  --linie:#C6D6CB;
+  --rot:#B3261E;
+  --weiss:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--weiss);color:var(--text);font:400 18px/1.6 "Atkinson Next",Verdana,sans-serif;overflow-x:hidden}
+a{color:var(--tanne);text-underline-offset:3px}
+img{max-width:100%;height:auto}
+strong{font-weight:700}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+
+/* Kopf */
+.kopf{background:var(--weiss)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+/* Schriftzug: reiner Text, der Strich unter „voraus“ läuft über das Wort hinaus */
+.schriftzug{font-weight:800;font-size:27px;line-height:1;letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;padding:4px 14px 9px 0}
+.schriftzug span{position:relative;color:var(--tanne)}
+.schriftzug span::after{content:"";position:absolute;left:0;right:-14px;bottom:-5px;height:4px;background:var(--gelb);border-radius:0 2px 2px 0}
+.kopf a.mini{font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none;color:var(--tanne);padding:10px 0}
+
+/* Überschriften */
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,9.6vw,54px)}
+h2{font-size:clamp(27px,7vw,36px);margin-bottom:16px}
+h3{font-size:21px;line-height:1.3;margin-bottom:4px}
+
+/* Bühne (grün) */
+.buehne{background:var(--tanne);color:var(--weiss);padding:34px 0 40px}
+.buehne h1{margin:0 0 16px}
+.buehne .lead{font-size:20px;line-height:1.5;margin:0 0 26px;max-width:30ch;color:#DDEBE1}
+
+/* Pflegegrad-Leiste */
+.grade{background:var(--weiss);color:var(--text);border-radius:14px;padding:18px 16px 16px;margin:0 0 26px}
+.grade-titel{margin:0 0 12px;font-size:16px;line-height:1.3;color:var(--grau)}
+.grade-titel b{display:block;margin-top:5px;font-size:28px;line-height:1.1;color:var(--text);font-weight:800}
+.stufen{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;list-style:none;margin:0;padding:0}
+.stufen li{background:var(--tanne);color:var(--weiss);text-align:center;font-weight:800;font-size:22px;line-height:1;padding:15px 8px;border-radius:6px}
+.stufen li:first-child{background:var(--gelb);color:var(--text)}
+.grade-fuss{margin:10px 0 0;font-size:16px;color:var(--grau)}
+
+/* Knöpfe */
+.btn{display:block;width:100%;background:var(--gelb);color:var(--text);text-decoration:none;font:800 clamp(16px,4.9vw,19px)/1.15 "Atkinson Next",Verdana,sans-serif;white-space:nowrap;padding:19px 12px;border-radius:999px;border:0;cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--gelb-tief);-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#FFCB4F}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gelb-tief)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.buehne .btn:focus-visible,footer a:focus-visible{outline-color:var(--weiss)}
+.vorteile{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:#DDEBE1}
+.vorteile+.grade{margin-top:24px}
+.vorteile li{display:flex;gap:7px;align-items:center}
+.vorteile svg{width:16px;height:16px;flex:none;color:var(--gelb)}
+.klar{margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.28);font-size:18px;line-height:1.5;max-width:56ch}
+
+/* Abschnitte */
+.abschnitt{padding:46px 0}
+.abschnitt.hell{background:var(--hell)}
+.abschnitt p{margin:0 0 14px;max-width:62ch}
+
+/* Fakten: Zahl links, Text rechts – keine Karten */
+.fakten{list-style:none;margin:8px 0 0;padding:0}
+.fakten li{display:grid;grid-template-columns:1fr;gap:2px;padding:18px 0;border-top:2px solid var(--hell)}
+.fakten li:first-child{border-top:0;padding-top:4px}
+.fakten .zahl{font-weight:800;font-size:30px;line-height:1.1;color:var(--tanne)}
+.fakten .quelle{display:block;font-size:16px;color:var(--grau);margin-top:3px}
+.abschnitt .fakten-text{margin:6px 0 0;padding-top:18px;border-top:2px solid var(--hell)}
+.hell .fakten li,.hell .fakten-text{border-top-color:var(--linie)}
+.punkte{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px}
+.punkte li{position:relative;padding:18px;border:2px solid var(--hell);border-radius:14px}
+.punkte h3{padding:3px 0 4px 42px;margin:0 0 6px;min-height:30px}
+.punkte li::before{content:"";position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--tanne) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.punkte li.ehrlich{background:var(--hell);border-color:var(--hell);grid-column:1/-1}
+.punkte li.ehrlich::before{content:"i";background:var(--gelb);color:var(--text);font-weight:800;font-size:18px;display:grid;place-items:center}
+.abschnitt .punkte p{margin:0}.abschnitt .punkte p+p{margin-top:12px}
+.punkte li.breit{grid-column:1/-1}
+.hell .punkte li{background-color:var(--weiss);border-color:var(--weiss)}
+.hell .punkte li.ehrlich{background:transparent;border-color:var(--linie)}
+
+/* Ablauf: echte Reihenfolge, deshalb nummeriert, Linie verbindet die Schritte */
+.ablauf{list-style:none;margin:8px 0 0;padding:0;counter-reset:schritt}
+.ablauf li{position:relative;padding:0 0 22px 58px;counter-increment:schritt}
+.ablauf li::before{content:counter(schritt);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;background:var(--tanne);color:var(--weiss);font-weight:800;font-size:19px;display:grid;place-items:center}
+.ablauf li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--linie)}
+.ablauf li:last-child{padding-bottom:0}
+.ablauf h3{margin:0 0 4px}
+.abschnitt .ablauf p{margin:0}
+
+/* Häufige Fragen: zum Aufklappen */
+.fragen-titel{margin-top:44px}
+.fragen details{border-top:2px solid var(--hell)}
+.fragen details:last-child{border-bottom:2px solid var(--hell)}
+.fragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:700;font-size:18px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--hell);color:var(--tanne);font-weight:800;font-size:22px;line-height:32px;text-align:center}
+.fragen details[open] summary::after{content:"–"}
+.fragen summary:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.abschnitt .fragen p{margin:0 0 16px}
+
+.klein{font-size:16px;color:var(--grau)}
+
+/* Kontakt */
+.wahl{display:grid;gap:12px;margin:18px 0 6px}
+.wahl input{position:absolute;opacity:0;pointer-events:none}
+.wahl label{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;align-items:center;background:var(--weiss);border:2px solid #6F8578;border-radius:14px;padding:16px;cursor:pointer;font-weight:800;font-size:20px;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.wahl label .ic{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--hell);color:var(--tanne);display:grid;place-items:center}
+.wahl label svg{width:24px;height:24px}
+.wahl label span.unter{font-weight:400;font-size:16px;color:var(--grau)}
+.wahl input:checked + label{border-color:var(--tanne);box-shadow:inset 0 0 0 1px var(--tanne)}
+.wahl input:checked + label .ic{background:var(--tanne);color:var(--weiss)}
+.wahl input:focus-visible + label{outline:3px solid var(--text);outline-offset:2px}
+.weg{background:var(--weiss);border-radius:14px;padding:22px 18px;margin-top:12px;scroll-margin-top:12px}
+.weg[hidden]{display:none}
+.weg > p:first-child{margin-top:0}
+
+.feld{display:grid;gap:6px;margin:0 0 16px}
+.feld label{font-weight:700;font-size:16px}
+input[type=text],input[type=email],select{width:100%;font:400 18px "Atkinson Next",Verdana,sans-serif;padding:14px 13px;border:2px solid #6F8578;border-radius:10px;background:#fff;color:var(--text);-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus{outline:3px solid rgba(20,82,63,.28);border-color:var(--tanne)}
+.check{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.5;margin:6px 0 18px}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--tanne)}
+.check input:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.hinweis{font-size:16px;color:var(--grau);background:var(--hell);border-radius:10px;padding:13px 15px;margin:0 0 16px}
+.danke{background:#E6F4EC;color:#0F4D33;border-radius:12px;padding:18px;font-weight:700}
+.danke p{margin:0 0 6px}.danke p:last-child{margin:0}
+.fehler{color:var(--rot);font-size:16px;font-weight:700;margin:0 0 12px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+#weg-tel #calendly{height:700px;margin:4px -10px 0;transition:height .2s}
+#weg-tel #calendly iframe{display:block;width:100%;height:100%;border:0}
+.ausweich{margin:10px 0 0;font-size:16px}
+
+/* Leiste unten (Handy) */
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px -10px rgba(23,36,30,.35);transform:translateY(115%);transition:transform .25s ease-out;z-index:5}
+.leiste.an{transform:none}
+.leiste .btn{max-width:520px;margin:0 auto;padding:15px 20px;font-size:18px}
+
+/* Fuß */
+footer{background:var(--tanne-tief);color:#CADBD0;padding:34px 0 calc(100px + env(safe-area-inset-bottom));font-size:16px}
+footer a{color:var(--weiss)}
+footer p{margin:0 0 10px;max-width:62ch}
+footer strong{color:var(--weiss)}
+
+/* Textseiten (Impressum, Datenschutz) */
+.text main{padding-top:10px;padding-bottom:40px}
+.text h1{font-size:clamp(28px,8vw,40px);margin:18px 0 6px;overflow-wrap:break-word;hyphens:manual}
+.text h2{font-size:21px;margin:30px 0 8px}
+.text p,.text li{max-width:68ch;overflow-wrap:anywhere}
+.text h2{hyphens:auto;overflow-wrap:break-word}
+.text footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+
+@media (min-width:700px){
+  .buehne{padding:56px 0 60px}
+  .wahl{grid-template-columns:1fr 1fr}
+  .punkte{grid-template-columns:1fr 1fr}
+  .fakten li{grid-template-columns:220px 1fr;gap:20px;align-items:baseline}
+  .weg{padding:26px 24px}
+  #weg-tel #calendly{margin:4px 0 0}
+  .btn{display:inline-block;width:auto;min-width:320px;padding-left:30px;padding-right:30px}
+  .weg .btn{display:block;width:100%}
+}
+@media (min-width:760px){.leiste{display:none}footer{padding-bottom:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leiste,#weg-tel #calendly{transition:none}}
+@media (max-width:350px){.btn{letter-spacing:-.02em;padding-left:6px;padding-right:6px}.schriftzug{font-size:24px}}

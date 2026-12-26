@@ -1,0 +1,82 @@
+/* Seite „Papas fünf Fragen“ (fragen.html). Der Zettel aus dem Video ist die Bedienung: Jede Zeile ist eine Frage, die fünfte ist durchgestrichen. */
+.buehne.zettelbuehne{padding:30px 0 44px}
+.zettelbuehne h1{margin:0 0 12px;font-size:clamp(32px,8.8vw,50px)}
+.zettelbuehne .lead{margin:0 0 24px;max-width:36ch}
+.zettel{counter-reset:frage;list-style:none;margin:0;padding:10px 0 14px;background:var(--weiss);color:var(--text);border-radius:3px;box-shadow:0 14px 0 -6px var(--tanne-tief);
+  background-image:linear-gradient(90deg,transparent 51px,#E3A79A 51px,#E3A79A 53px,transparent 53px)}
+.zettel>li{border-bottom:1px solid var(--linie);padding:0 16px 0 66px;position:relative}
+.zettel>li:last-child{border-bottom:0}
+.zettel .zeile{font:italic 700 21px/1.28 "Atkinson Next",Verdana,sans-serif;letter-spacing:-.01em;margin:0;padding:17px 0 16px;text-wrap:balance}
+.zettel .zeile:focus{outline:none}
+.zettel .marke{position:absolute;left:12px;top:15px;width:28px;height:28px}
+.zettel .marke path{fill:none;stroke:var(--tanne);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.zettel .fertig .marke path{opacity:1;transition:opacity .25s ease-out}
+.zettel .wartet .zeile{color:var(--grau)}
+.zettel>li::before{content:counter(frage);counter-increment:frage;position:absolute;left:0;top:15px;width:52px;text-align:center;font-weight:800;font-size:22px;line-height:28px;color:var(--tanne)}
+.zettel>.fertig::before,.zettel>.offen::before{content:""}
+.innen{padding:0 0 22px}
+.innen[hidden]{display:none}
+.innen p{margin:0 0 14px;font-size:18px;line-height:1.5}
+.innen .quelle{font-size:16px;color:var(--grau)}
+.antworten{display:grid;gap:9px;margin:2px 0 0}
+.antworten button{font:700 18px/1.25 "Atkinson Next",Verdana,sans-serif;text-align:left;color:var(--text);background:var(--hell);border:2px solid transparent;border-radius:8px;padding:14px 15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.antworten button:hover{border-color:var(--tanne)}
+.antworten button[aria-pressed=true]{background:var(--tanne);color:var(--weiss)}
+.antworten button:focus-visible,.weiter:focus-visible,.zettel input:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.aufloesung{margin-top:18px}
+.aufloesung strong{font-weight:800}
+.weiter{font:800 18px/1.2 "Atkinson Next",Verdana,sans-serif;color:var(--tanne);background:none;border:0;border-bottom:4px solid var(--gelb);padding:6px 0 5px;cursor:pointer}
+/* Regler */
+.regler{margin:0 0 20px}
+.regler label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;font-size:16px;color:var(--grau)}
+.regler output{font-weight:800;font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
+.regler input{width:100%;height:36px;margin:0;accent-color:var(--tanne);cursor:pointer}
+.reicht{font-weight:800;font-size:27px!important;line-height:1.15!important;color:var(--tanne);letter-spacing:-.015em;margin:0 0 10px!important}
+/* Fünfte Frage */
+.fuenf .zeile{position:relative;min-height:62px}
+.fuenf .kritzel{position:absolute;left:-4px;top:9px;width:min(250px,100%);height:44px;overflow:visible}
+.fuenf .kritzel path{fill:none;stroke:var(--text);stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:0}
+.fuenf .wort{visibility:hidden}
+.fuenf .noch{font:400 16px/1.4 "Atkinson Next",Verdana,sans-serif;color:var(--grau);margin:0;padding:0 0 18px}
+.fuenf.offen .kritzel path{stroke-dashoffset:1500;transition:stroke-dashoffset .9s ease-in}
+.fuenf.offen .wort{visibility:visible;font-size:40px;line-height:1.05;color:var(--tanne)}
+.fuenf .btn{margin-top:4px}
+.stille{margin:20px 0 0;font-size:16px;color:#DDEBE1}
+/* Die sechs Folgen: Papas Kommode mit sechs Schubladen, die gewählte steht offen */
+.kommode{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:340px;background:var(--tanne-tief);border-radius:6px 6px 0 0;padding:6px 6px 0}
+.kommode[hidden],.kino [hidden]{display:none}
+.kommode button{font:800 21px/1 "Atkinson Next",Verdana,sans-serif;height:56px;padding:0 0 12px;border:0;border-radius:3px 3px 0 0;background:var(--tanne);color:var(--weiss);cursor:pointer;position:relative;margin-bottom:6px;-webkit-tap-highlight-color:transparent}
+.kommode button::after{content:"";position:absolute;left:50%;bottom:10px;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:currentColor}
+.kommode button:hover{background:#1C6B53}
+.kommode .zu{background:none;box-shadow:inset 0 0 0 2px var(--tanne);color:#A9C6B8}
+.kommode button[aria-pressed=true]{background:var(--gelb);color:var(--text);height:62px;margin-bottom:0;box-shadow:none}
+.kommode button:focus-visible{outline:3px solid var(--weiss);outline-offset:-5px}
+.kommode button[aria-pressed=true]:focus-visible{outline-color:var(--text)}
+.kommode:not([hidden])+.kino{border-radius:0 0 6px 6px}
+.naechste{display:block;margin-top:18px;font-size:20px}
+.naechste[hidden]{display:none}
+#takt{margin:14px 0 0;max-width:340px;font-size:16px;color:var(--grau)}
+.kino{background:var(--tanne-tief);color:var(--weiss);border-radius:6px;aspect-ratio:9/16;max-width:340px;display:grid;place-items:center;overflow:hidden}
+.kino video{width:100%;height:100%;display:block;object-fit:cover}
+.kino .bald{text-align:center;padding:24px}
+.kino svg{width:96px;height:auto;display:block;margin:0 auto 22px}
+.kino b{display:block;font-weight:800;font-size:28px;line-height:1.1;margin-bottom:10px}
+.kino .bald span{display:block;text-wrap:balance;font-size:18px;line-height:1.45;color:#DDEBE1}
+.mitte .btn{margin-top:22px}
+/* Termin: oben im Kopf und direkt nach der Folge */
+.oben{display:flex;gap:20px;align-items:center}
+.oben .termin{border-bottom:3px solid var(--gelb);padding-bottom:2px}
+.nachher{margin-top:34px;max-width:36em}
+.nachher p{margin:0 0 14px}
+.nachher .quelle{margin-top:14px;font-size:16px;color:var(--grau)}
+.wissen{list-style:none;margin:0 0 18px;padding:0}
+.wissen li{position:relative;padding:7px 0 7px 36px;font-weight:700;font-size:20px;line-height:1.3}
+.wissen li::before{content:"";position:absolute;left:4px;top:11px;width:15px;height:8px;border:solid var(--tanne);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+/* Hinweis oben auf der Startseite */
+.aus-video{display:block;background:var(--tanne-tief);color:var(--weiss);text-decoration:none;font-size:17px;line-height:1.35}
+.aus-video .wrap{padding-top:13px;padding-bottom:13px}
+.aus-video b{font-weight:800;border-bottom:3px solid var(--gelb)}
+.aus-video:focus-visible{outline:3px solid var(--gelb);outline-offset:-3px}
+@media (min-width:700px){.zettel{padding:18px 0 20px}.zettel>li{padding-right:30px}.zettel .zeile{font-size:24px}.antworten.drei{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.zettel .fertig .marke path,.fuenf.offen .kritzel path{transition:none}}
+@media (max-width:350px){.oben{gap:12px}.oben a.mini{font-size:15px}}
