@@ -177,3 +177,5 @@ footer strong{color:var(--weiss)}
 @media (min-width:760px){.leiste{display:none}footer{padding-bottom:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leiste,#weg-tel #calendly{transition:none}}
 @media (max-width:350px){.btn{letter-spacing:-.02em;padding-left:6px;padding-right:6px}.schriftzug{font-size:24px}}
+.ratgeber-links{display:grid;gap:12px;padding:0;margin:20px 0 0;list-style:none}
+.ratgeber-links a{display:block;padding:16px 18px;background:#EAF2EC;border-radius:12px;font-weight:600}
